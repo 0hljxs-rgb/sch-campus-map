@@ -301,7 +301,7 @@ function renderSheet() {
       <button type="button" class="close" data-act="clear" aria-label="선택 해제">${svg('close')}</button></div>
       ${f ? `<div class="tiles"><div class="tile"><small>지상</small><b>${f[1]}<em>층</em></b></div><div class="tile"><small>지하</small><b>${f[0]}<em>층</em></b></div></div>`
           : `<div class="tile" style="font-size:15px;font-weight:600">${esc(OUTDOOR[b.n] || '정보 없음')}</div>`}
-      ${f ? `<div class="tile elev"><small>엘리베이터</small><b class="${ev === true ? 'yes' : ev === false ? 'no' : ''}">${ev === true ? '있음' : ev === false ? '없음' : '확인 중'}</b></div>` : ''}
+      ${f ? `<div class="tile elev"><small>엘리베이터</small><b class="${ev ? 'yes' : ev === false ? 'no' : ''}">${ev ? (ev === true ? '있음' : `있음 · ${ev}대`) : ev === false ? '없음' : '확인 중'}</b></div>` : ''}
       ${(here.length || aed.length) ? `<div class="here">${here.map((a) => `<span><i style="background:${a[0] === 'store' ? STORE_BLUE : CAFE_BROWN}"></i>${esc(a[1])} · ${esc(a[2].split(' ').slice(1).join(' ') || '')}</span>`).join('')}${aed.map(() => '<span><i style="background:#D93A3A"></i>AED</span>').join('')}</div>` : ''}
     </div></article>`;
   })() : `<div class="hint"><div class="ico">${svg('building')}</div><div><b>건물을 선택하세요</b><span>지도 이름표를 누르거나 목록을 펼쳐 보세요.</span></div></div>`;
