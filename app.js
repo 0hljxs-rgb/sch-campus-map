@@ -1,4 +1,4 @@
-import { SPECS, CODES, FLAT_PLACES, buildTreePoints, AMENITIES, AEDS, SMOKING, POIS, FLOORS, OUTDOOR, ELEVATORS, PHOTOS, PHOTO_CREDIT, OFFICIAL, ROADS, PARKING } from './campus-data.js';
+import { SPECS, CODES, FLAT_PLACES, buildTreePoints, AMENITIES, AEDS, SMOKING, POIS, FLOORS, OUTDOOR, ELEVATORS, PHOTOS, PHOTO_CREDIT, OFFICIAL, ROADS, PARKING, PLANS } from './campus-data.js';
 
 // ---------- geometry (same projection as the design canvas) ----------
 const C = Math.cos(50 * Math.PI / 180), S = Math.sin(50 * Math.PI / 180);
@@ -301,6 +301,7 @@ function renderSheet() {
       <button type="button" class="close" data-act="clear" aria-label="선택 해제">${svg('close')}</button></div>
       ${f ? `<div class="tiles"><div class="tile"><small>지상</small><b>${f[1]}<em>층</em></b></div><div class="tile"><small>지하</small><b>${f[0]}<em>층</em></b></div></div>`
           : `<div class="tile" style="font-size:15px;font-weight:600">${esc(OUTDOOR[b.n] || '정보 없음')}</div>`}
+      ${PLANS[b.n] ? `<div class="plans"><small>층별 평면도</small><div class="pl-btns">${PLANS[b.n].map(([fl, file]) => `<button type="button" data-plan="${file}" data-fl="${esc(fl)}">${esc(fl)}</button>`).join('')}</div></div>` : ''}
       ${f ? `<div class="tile elev"><small>엘리베이터</small><b class="${ev ? 'yes' : ev === false ? 'no' : ''}">${ev ? (ev === true ? '있음' : `있음 · ${ev}대`) : ev === false ? '없음' : '확인 중'}</b></div>` : ''}
       ${(here.length || aed.length) ? `<div class="here">${here.map((a) => `<span><i style="background:${a[0] === 'store' ? STORE_BLUE : CAFE_BROWN}"></i>${esc(a[1])} · ${esc(a[2].split(' ').slice(1).join(' ') || '')}</span>`).join('')}${aed.map(() => '<span><i style="background:#D93A3A"></i>AED</span>').join('')}</div>` : ''}
     </div></article>`;
@@ -474,6 +475,14 @@ $('results').addEventListener('click', (e) => {
 });
 $('sheet-body').addEventListener('click', (e) => {
   if (e.target.closest('[data-act="clear"]')) { select(state.sel, { focus: false }); return; }
+  const pl = e.target.closest('[data-plan]');
+  if (pl) {
+    const b = buildings.find((q) => q.n === state.sel);
+    const v = document.createElement('div'); v.className = 'photo-view plan-view';
+    v.innerHTML = `<div class="pv-head"><b>${esc(b ? b.label : '')} · ${esc(pl.dataset.fl)}</b><button type="button" aria-label="닫기">✕</button></div><div class="pv-scroll"><img src="assets/plans/${pl.dataset.plan}.jpg" alt="${esc(pl.dataset.fl)} 평면도"></div><span>평면도: 순천향대학교 시설팀 · 두 손가락으로 확대</span>`;
+    v.querySelector('button').addEventListener('click', () => v.remove());
+    document.body.appendChild(v); return;
+  }
   if (e.target.closest('[data-act="photo"]')) {
     const v = document.createElement('div'); v.className = 'photo-view';
     v.innerHTML = `<img src="assets/photos/${state.sel}.jpg" alt=""><span>${esc(PHOTO_CREDIT[state.sel] || '사진: 순천향대학교')} · 눌러서 닫기</span>`;

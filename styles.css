@@ -410,3 +410,16 @@ svg { display: block; }
 #legend i.walk { width: 22px; height: 0; border-top: 2px dashed #B8AF9E; }
 :root[data-theme="dark"] #legend i.walk { border-top-color: #6B717C; }
 
+
+/* 층별 평면도 */
+.card .plans { display: flex; flex-direction: column; gap: 8px; }
+.card .plans small { font-size: 12px; color: #A9B3C4; font-weight: 600; }
+.pl-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.pl-btns button { border: 0; border-radius: 8px; padding: 6px 10px; background: rgba(255,255,255,0.1); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pl-btns button:active { background: rgba(255,255,255,0.22); }
+.plan-view { background: #F4F5F7; justify-content: flex-start; padding: env(safe-area-inset-top) 0 12px; }
+.plan-view .pv-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; box-sizing: border-box; color: #141B2B; font-size: 15px; }
+.plan-view .pv-head button { border: 0; background: #141B2B; color: #fff; width: 36px; height: 36px; border-radius: 10px; font-size: 16px; cursor: pointer; }
+.plan-view .pv-scroll { flex: 1; width: 100%; overflow: auto; touch-action: pan-x pan-y pinch-zoom; }
+.plan-view .pv-scroll img { width: 100%; min-width: 900px; max-height: none; max-width: none; border-radius: 0; }
+.plan-view span { color: #5B6676; }
